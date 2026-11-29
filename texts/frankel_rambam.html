@@ -326,7 +326,14 @@
 
         import { trackPageView } from '../supabase/supabaseFunctions.js';
         import {loadTextImage} from './texts.js'
+        import { initStudyPage } from './study_page.js';
         trackPageView('Rambam');
+
+        // Colour key + hover card. Keys are the same profiles the click handlers below open.
+        initStudyPage({ profiles: {
+            'R Akiva Eiger': 'R Akiva Eiger', "Haga'os Maimoniyos": "Haga'os Maimoniyos", 'Rambam': 'Rambam',
+            'Raavad': 'Raavad', 'Kesef Mishna': 'Beis Yosef',
+        } });
 
 
         loadTextImage("Frankel_Rambam.jpg").then((data) => {

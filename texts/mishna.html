@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src='https://api.mapbox.com/mapbox-gl-js/v3.6.0/mapbox-gl.js'></script>
+    <link href='https://api.mapbox.com/mapbox-gl-js/v3.6.0/mapbox-gl.css' rel='stylesheet' />
+    <link rel="stylesheet" href="../all_styles.css">
+    <title>📜 Study – Mishnayos Berachos, chapter 5</title>
+    <style>
+
+        :root{
+        --sage-mishna: rgba(250, 0, 220, 0.38);
+        --sage-bartenura: rgba(40, 80, 160, 0.38);
+        --sage-tyt: rgba(40, 140, 60, 0.38);
+        --sage-ms: rgba(230, 120, 40, 0.40);
+        --sage-tiferes: rgba(120, 60, 220, 0.38);
+        --sage-tziyunim: rgba(120, 120, 120, 0.38);
+        --sage-chadashim: rgba(20, 150, 150, 0.38);
+        --sage-rishon: rgba(140, 90, 40, 0.38);
+        --sage-anshei: rgba(200, 60, 160, 0.38);
+        }
+
+
+        body {
+            font-family: 'Times New Roman', Times, serif;
+            text-align: center;
+        }
+        .container {
+            position: relative;
+            margin-left: 0;
+            margin-right: 0;
+            margin: auto;
+            /* never wider than 32vw, and never so wide that the picture (ratio 960:1314) is taller than the window */
+            max-width: min(32vw, calc((100vh - 180px) * 0.7306));
+        }
+        .image-container {
+            position: relative;
+            display: inline-block;
+        }
+        .image-container img {
+            display: block;   /* no baseline gap under the picture, so % highlights line up at every size */
+        }
+        img {
+            max-width: 100%;
+            height: auto;
+            border: 1px solid var(--rule);
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+
+
+        button{
+            border-radius: 50%;
+            background-color: black;
+            color: white;
+            position: absolute;
+            width: 2.1vmin;
+            height: 2.1vmin;
+            text-align: center;
+            justify-content: center;
+            align-items: center;
+            justify-items: center;
+            display:flex;
+        }
+
+
+        /* ===== Highlighted areas (left / top / width / height are % of the picture) ===== */
+        #mishna {
+            position: absolute;
+            left: 39.5%;
+            top: 12.5%;
+            width: 34.8%;
+            height: 18.6%;
+            cursor: default;
+            background: var(--sage-mishna);
+        }
+        #bartenura-one {
+            position: absolute;
+            left: 57%;
+            top: 5%;
+            width: 42%;
+            height: 7.5%;
+            cursor: pointer;
+            background: var(--sage-bartenura);
+        }
+        #bartenura-two {
+            position: absolute;
+            left: 74.3%;
+            top: 12.5%;
+            width: 24.6%;
+            height: 18.6%;
+            cursor: pointer;
+            background: var(--sage-bartenura);
+        }
+        #tyt-one {
+            position: absolute;
+            left: 14.5%;
+            top:5%;
+            width: 42.5%;
+            height: 7.5%;
+            cursor: pointer;
+            background: var(--sage-tyt);
+        }
+        #tyt-two {
+            position: absolute;
+            left: 14.5%;
+            top: 12.5%;
+            width: 25%;
+            height: 18.6%;
+            cursor: pointer;
+            background: var(--sage-tyt);
+        }
+        #tyt-three {
+            position: absolute;
+            left: 14.5%;
+            top: 31.1%;
+            width: 84.4%;
+            height: 6.7%;
+            cursor: pointer;
+            background: var(--sage-tyt);
+        }
+
+        #meleches-shlomo {
+            position: absolute;
+            left: 14.5%;
+            top: 37.7%;
+            width: 84.4%;
+            height: 26%;
+            cursor: default;
+            background: var(--sage-ms);
+        }
+        #tiferes-yisrael {
+            position: absolute;
+            left: 14.5%;
+            top: 63.7%;
+            width: 84.4%;
+            height: 27.7%;
+            cursor: pointer;
+            background: var(--sage-tiferes);
+        }
+        #tziyunim {
+            position: absolute;
+            left: 0%;
+            top: 4%;
+            width: 14.5%;
+            height: 13.2%;
+            cursor: default;
+            background: var(--sage-tziyunim);
+        }
+        #tosfos-chadashim {
+            position: absolute;
+            left: 0%;
+            top: 17.2%;
+            width: 14.5%;
+            height: 8.6%;
+            cursor: default;
+            background: var(--sage-chadashim);
+        }
+        #rishon-letzion {
+            position: absolute;
+            left: 0%;
+            top: 25.8%;
+            width: 14.5%;
+            height: 6.8%;
+            cursor: default;
+            background: var(--sage-rishon);
+        }
+        #tosfos-anshei-shem-one {
+            position: absolute;
+            left: 0%;
+            top: 32.6%;
+            width: 14.5%;
+            height: 58.8%;
+            cursor: default;
+            background: var(--sage-anshei);
+        }
+        #tosfos-anshei-shem-two {
+            position: absolute;
+            left: 0%;
+            top: 91.4%;
+            width: 98.9%;
+            height: 6.3%;
+            cursor: default;
+            background: var(--sage-anshei);
+        }
+
+        .hotspot:hover {
+            filter: brightness(1.25) saturate(1.2);
+            box-shadow: 0 0 12px rgba(0,0,0,0.2);
+        }
+
+
+        /* The tooltip itself (hidden by default) */
+        .hotspot::after {
+            content: attr(data-tooltip); /* Use the text from the data-tooltip attribute */
+            position: absolute;
+            bottom: 100%; /* Position it above the element */
+            left: 50%; /* Center horizontally */
+            transform: translateX(-50%); /* Adjust horizontal position */
+            background: var(--classy-blue-ink);
+            color: var(--paper);
+            padding: 5px 10px;
+            border-radius: 5px;
+            opacity: 0; /* Initially hidden */
+            visibility: hidden; /* Initially hidden */
+            transition: opacity 0.2s ease, visibility 0.2s ease; /* Fade-in effect */
+            z-index: 10; /* Ensure the tooltip is above other content */
+            white-space: nowrap;
+        }
+
+        /* Tooltips for the narrow columns at the left edge: line them up with the edge so they never
+           stick out of the picture (a centered tooltip there makes the phone page scroll sideways) */
+        #tziyunim::after, #tosfos-chadashim::after, #rishon-letzion::after, #tosfos-anshei-shem::after { left: 0; transform: none; }
+
+        /* Make the tooltip visible when hovering */
+        .hotspot:hover::after {
+            opacity: 1;
+            visibility: visible;
+        }
+
+@media (max-width: 600px) {
+    .container {
+            max-width: 90vw;
+    }
+}
+    </style>
+</head>
+<body>
+
+    <div class="header-section">
+        <div class="header">
+            <h1>
+                <span class="gradient-text">Mishna</span>
+            </h1>
+        </div>
+        <button class="modern-button" id="home-button" onclick="window.location.href='../index.html'">🏠</button>
+        <button class="modern-button" id="info-button">ℹ️</button>
+        <button class="modern-button second-right-button" id="feedback-button"
+        onclick="window.location.href='../feedback.html'">📩</button>
+    </div>
+
+    <div class="container">
+        <div class="image-container">
+            <img alt="Berachos, chapter 5 (Ein Omdin) in the Vilna Mishnayos, with the Mishna in the center and commentaries around it" id="mishna_img">
+
+            <a class="hotspot" id="mishna" data-tooltip="Mishna"></a>
+            <a class="hotspot" id="bartenura-one" data-tooltip="Bartenura"></a>
+            <a class="hotspot" id="bartenura-two" data-tooltip="Bartenura"></a>
+            <a class="hotspot" id="tyt-one" data-tooltip="Tosfos Yom Tov"></a>
+            <a class="hotspot" id="tyt-two" data-tooltip="Tosfos Yom Tov"></a>
+            <a class="hotspot" id="tyt-three" data-tooltip="Tosfos Yom Tov"></a>
+            <a class="hotspot" id="meleches-shlomo" data-tooltip="Meleches Shlomo"></a>
+            <a class="hotspot" id="tiferes-yisrael" data-tooltip="Tiferes Yisrael"></a>
+            <a class="hotspot" id="tziyunim" data-tooltip="Tziyunim"></a>
+            <a class="hotspot" id="tosfos-chadashim" data-tooltip="Tosfos Chadashim"></a>
+            <a class="hotspot" id="rishon-letzion" data-tooltip="Rishon LeTzion"></a>
+            <a class="hotspot" id="tosfos-anshei-shem-one" data-tooltip="Tosfos Anshei Shem"></a>
+            <a class="hotspot" id="tosfos-anshei-shem-two" data-tooltip="Tosfos Anshei Shem"></a>
+
+        </div>
+    </div>
+
+
+    <script type = "module">
+
+        import { trackPageView } from '../supabase/supabaseFunctions.js';
+        import {loadTextImage} from './texts.js'
+        import { initStudyPage } from './study_page.js';
+        trackPageView('Mishna');
+
+        // Colour key + hover card. Keys are the same profiles the click handlers below open.
+        initStudyPage({ profiles: {
+            'Bartenura': 'Bartenura', 'Tosfos Yom Tov': 'Tosfos Yom Tov', 'Tiferes Yisrael': 'Tiferes Yisrael',
+        } });
+
+        loadTextImage("mishna.webp").then((data) => {
+            console.log(data)
+            document.getElementById("mishna_img").src = data.publicUrl;
+        })
+
+        // Linked: Bartenura, Tosfos Yom Tov, Tiferes Yisrael. The other commentaries are highlighted but not linked.
+        document.getElementById('bartenura-one').addEventListener('click', function() {
+            linkToProfile('Bartenura', "../discover.html");
+        });
+        document.getElementById('bartenura-two').addEventListener('click', function() {
+            linkToProfile('Bartenura', "../discover.html");
+        });
+        document.getElementById('tyt-one').addEventListener('click', function() {
+            linkToProfile('Tosfos Yom Tov', "../discover.html");
+        });
+        document.getElementById('tyt-two').addEventListener('click', function() {
+            linkToProfile('Tosfos Yom Tov', "../discover.html");
+        });
+        document.getElementById('tyt-three').addEventListener('click', function() {
+            linkToProfile('Tosfos Yom Tov', "../discover.html");
+        });
+        document.getElementById('tiferes-yisrael').addEventListener('click', function() {
+            linkToProfile('Tiferes Yisrael', "../discover.html");
+        });
+
+    </script>
+
+
+<script src="../global.js"></script>
+</body>
+</html>

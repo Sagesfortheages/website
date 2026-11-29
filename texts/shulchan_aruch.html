@@ -753,13 +753,19 @@
         });      
     </script>
 
-<script src="../markers.js"></script>
 <script src="../global.js"></script>
     <script type="module">
 
         import { trackPageView } from '../supabase/supabaseFunctions.js';
         import {loadTextImage} from './texts.js'
+        import { initStudyPage } from './study_page.js';
         trackPageView('Shulchan Aruch');
+
+        // Hover card (this page already has its own key). Keys are the same profiles the click handlers above open.
+        initStudyPage({ legend: false, profiles: {
+            'Pri Megadim': 'Pri Megadim', 'Taz': 'Taz', 'Shach': 'Shach', 'Shulchan Aruch': 'Beis yosef',
+            'Rema': 'Rema', 'R Akiva Eiger': 'R Akiva Eiger', 'Vilna Gaon': 'Vilna Gaon', 'Pischei Teshuva': 'Pischei Teshuva',
+        } });
 
 
         loadTextImage("shulchan_aruch.webp").then((data) => {

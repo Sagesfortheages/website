@@ -31,7 +31,7 @@
             margin-right: 0;
             margin: auto;
             /* never wider than 32vw, and never so wide that the picture (ratio 727:1091) is taller than the window */
-            max-width: min(32vw, calc((100vh - 200px) * 0.6663));
+            max-width: min(32vw, calc((100vh - 235px) * 0.6663));   /* room for the hint line and the credit */
         }
         .image-container {
             position: relative;
@@ -191,7 +191,7 @@
             background: var(--sage-rabbeinu-chananel);
         }
 
-        /* Ein Mishpat / Ner Mitzvah (references to halacha, top outer margin). Highlighted but NOT linked. */
+        /* Ein Mishpat Ner Mitzvah (references to halacha, top outer margin). Highlighted but NOT linked. */
         #ein-mishpat {
             position: absolute;
             left: 2.3%;
@@ -308,7 +308,7 @@
             <a class="hotspot" id="tosfos-three" data-tooltip="Tosfos"></a>
             <a class="hotspot" id="tosfos-four" data-tooltip="Tosfos"></a>
             <a class="hotspot" id="rabbeinu-chananel" data-tooltip="Rabbeinu Chananel"></a>
-            <a class="hotspot" id="ein-mishpat" data-tooltip="Ein Mishpat / Ner Mitzvah"></a>
+            <a class="hotspot" id="ein-mishpat" data-tooltip="Ein Mishpat Ner Mitzvah"></a>
             <a class="hotspot" id="masores-hashas" data-tooltip="Masores HaShas"></a>
             <a class="hotspot" id="hagaos-habach-one" data-tooltip="Hagahos HaBach"></a>
             <a class="hotspot" id="hagaos-habach-two" data-tooltip="Hagahos HaBach"></a>
@@ -325,8 +325,14 @@
 
         import { trackPageView } from '../supabase/supabaseFunctions.js';
         import {loadTextImage} from './texts.js'
+        import { initStudyPage } from './study_page.js';
 
         trackPageView('Gemara');
+
+        // Colour key + hover card. Keys are the same profiles the click handlers below open.
+        initStudyPage({ profiles: {
+            'Rashi': 'Rashi', 'Rabbeinu Chananel': 'Rabbeinu Chananel', 'Hagahos HaBach': 'Bach',
+        } });
 
         loadTextImage("gemara.jpg").then((data) => {
             console.log(data)

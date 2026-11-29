@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src='https://api.mapbox.com/mapbox-gl-js/v3.6.0/mapbox-gl.js'></script>
+    <link href='https://api.mapbox.com/mapbox-gl-js/v3.6.0/mapbox-gl.css' rel='stylesheet' />
+    <link rel="stylesheet" href="../all_styles.css">
+    <title>📜 Study – Tur Choshen Mishpat 97</title>
+    <style>
+
+        :root{
+        --sage-tur: rgba(250, 0, 220, 0.30);
+        --sage-by: rgba(40, 80, 160, 0.38);
+        --sage-bach: rgba(40, 140, 60, 0.38);
+        --sage-dm: rgba(230, 120, 40, 0.45);
+        --sage-derisha: rgba(120, 60, 220, 0.34);
+        --sage-perisha: rgba(20, 150, 150, 0.34);
+        --sage-chid: rgba(140, 90, 40, 0.40);
+        --sage-hdp: rgba(200, 60, 160, 0.38);
+        }
+
+
+        body {
+            font-family: 'Times New Roman', Times, serif;
+            text-align: center;
+        }
+        .container {
+            position: relative;
+            margin-left: 0;
+            margin-right: 0;
+            margin: auto;
+            /* never wider than 32vw, and never so wide that the picture (ratio 960:1301) is taller than the window */
+            max-width: min(32vw, calc((100vh - 180px) * 0.7379));
+        }
+        .image-container {
+            position: relative;
+            display: inline-block;
+        }
+        .image-container img {
+            display: block;   /* no baseline gap under the picture, so % highlights line up at every size */
+        }
+        img {
+            max-width: 100%;
+            height: auto;
+            border: 1px solid var(--rule);
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+
+
+        button{
+            border-radius: 50%;
+            background-color: black;
+            color: white;
+            position: absolute;
+            width: 2.1vmin;
+            height: 2.1vmin;
+            text-align: center;
+            justify-content: center;
+            align-items: center;
+            justify-items: center;
+            display:flex;
+        }
+
+
+        /* ===== Highlighted areas (left / top / width / height are % of the picture) ===== */
+        #tur-one {
+            position: absolute;
+            left: 35.2%;
+            top: 10.2%;
+            width: 36%;
+            height: 16.4%;
+            cursor: pointer;
+            background: var(--sage-tur);
+        }
+        #tur-two {
+            position: absolute;
+            left: 14.6%;
+            top: 26.6%;
+            width: 56.6%;
+            height: 15.3%;
+            cursor: pointer;
+            background: var(--sage-tur);
+        }
+        #beis-yosef-one {
+            position: absolute;
+            left: 53%;
+            top: 5.2%;
+            width: 38.5%;
+            height: 5.0%;
+            cursor: pointer;
+            background: var(--sage-by);
+        }
+        #beis-yosef-two {
+            position: absolute;
+            left: 71.2%;
+            top: 10.2%;
+            width: 20.3%;
+            height: 31.7%;
+            cursor: pointer;
+            background: var(--sage-by);
+        }
+        #beis-yosef-three {
+            position: absolute;
+            left: 14.6%;
+            top: 41.9%;
+            width: 76.9%;
+            height: 4%;
+            cursor: pointer;
+            background: var(--sage-by);
+        }
+        #bach-one {
+            position: absolute;
+            left: 14.6%;
+            top: 5.23%;
+            width: 38.5%;
+            height: 5.0%;
+            cursor: pointer;
+            background: var(--sage-bach);
+        }
+        #bach-two {
+            position: absolute;
+            left: 14.6%;
+            top: 10.2%;
+            width: 20.6%;
+            height: 16.4%;
+            cursor: pointer;
+            background: var(--sage-bach);
+        }
+        #darchei-moshe {
+            position: absolute;
+            left: 14.6%;
+            top: 45.9%;
+            width: 76.9%;
+            height: 2.8%;
+            cursor: pointer;
+            background: var(--sage-dm);
+        }
+        #derisha {
+            position: absolute;
+            left: 14.6%;
+            top: 48.7%;
+            width: 76.9%;
+            height: 45.5%;
+            cursor: pointer;
+            background: var(--sage-derisha);
+        }
+
+
+        .hotspot:hover {
+            filter: brightness(1.25) saturate(1.2);
+            box-shadow: 0 0 12px rgba(0,0,0,0.2);
+        }
+
+
+        /* The tooltip itself (hidden by default) */
+        .hotspot::after {
+            content: attr(data-tooltip); /* Use the text from the data-tooltip attribute */
+            position: absolute;
+            bottom: 100%; /* Position it above the element */
+            left: 50%; /* Center horizontally */
+            transform: translateX(-50%); /* Adjust horizontal position */
+            background: var(--classy-blue-ink);
+            color: var(--paper);
+            padding: 5px 10px;
+            border-radius: 5px;
+            opacity: 0; /* Initially hidden */
+            visibility: hidden; /* Initially hidden */
+            transition: opacity 0.2s ease, visibility 0.2s ease; /* Fade-in effect */
+            z-index: 10; /* Ensure the tooltip is above other content */
+            white-space: nowrap;
+        }
+
+        /* Make the tooltip visible when hovering */
+        .hotspot:hover::after {
+            opacity: 1;
+            visibility: visible;
+        }
+
+@media (max-width: 600px) {
+    .container {
+            max-width: 90vw;
+    }
+}
+    </style>
+</head>
+<body>
+
+    <div class="header-section">
+        <div class="header">
+            <h1>
+                <span class="gradient-text">Tur</span>
+            </h1>
+        </div>
+        <button class="modern-button" id="home-button" onclick="window.location.href='../index.html'">🏠</button>
+        <button class="modern-button" id="info-button">ℹ️</button>
+        <button class="modern-button second-right-button" id="feedback-button"
+        onclick="window.location.href='../feedback.html'">📩</button>
+    </div>
+
+    <div class="container">
+        <div class="image-container">
+            <img alt="Tur Choshen Mishpat, siman 97 (Hilchos Gviyas Milveh), with the Tur in the center and commentaries around it" id="tur_img">
+
+            <a class="hotspot" id="tur-one" data-tooltip="Tur"></a>
+            <a class="hotspot" id="tur-two" data-tooltip="Tur"></a>
+            <a class="hotspot" id="beis-yosef-one" data-tooltip="Beis Yosef"></a>
+            <a class="hotspot" id="beis-yosef-two" data-tooltip="Beis Yosef"></a>
+            <a class="hotspot" id="beis-yosef-three" data-tooltip="Beis Yosef"></a>
+            <a class="hotspot" id="bach-one" data-tooltip="Bach"></a>
+            <a class="hotspot" id="bach-two" data-tooltip="Bach"></a>
+            <a class="hotspot" id="darchei-moshe" data-tooltip="Darchei Moshe"></a>
+            <a class="hotspot" id="derisha" data-tooltip="Prisha UDerisha"></a>
+        </div>
+    </div>
+
+
+    <script type = "module">
+
+        import { trackPageView } from '../supabase/supabaseFunctions.js';
+        import {loadTextImage} from './texts.js'
+        import { initStudyPage } from './study_page.js';
+        trackPageView('Tur');
+
+        // Colour key + hover card. Keys are the same profiles the click handlers below open.
+        initStudyPage({ profiles: {
+            'Tur': 'Tur', 'Beis Yosef': 'Beis Yosef', 'Bach': 'Bach',
+            'Darchei Moshe': 'Rema', 'Prisha UDerisha': 'Sma',
+        } });
+
+        loadTextImage("tur.webp").then((data) => {
+            console.log(data)
+            document.getElementById("tur_img").src = data.publicUrl;
+        })
+
+        // Linked: Tur, Beis Yosef, Bach, Darchei Moshe (Rema), Perisha and Derisha (Sma). The two hagahos are highlighted only.
+        document.getElementById('tur-one').addEventListener('click', function() {
+            linkToProfile('Tur', "../discover.html");
+        });
+        document.getElementById('tur-two').addEventListener('click', function() {
+            linkToProfile('Tur', "../discover.html");
+        });
+        document.getElementById('beis-yosef-one').addEventListener('click', function() {
+            linkToProfile('Beis Yosef', "../discover.html");
+        });
+        document.getElementById('beis-yosef-two').addEventListener('click', function() {
+            linkToProfile('Beis Yosef', "../discover.html");
+        });
+        document.getElementById('beis-yosef-three').addEventListener('click', function() {
+            linkToProfile('Beis Yosef', "../discover.html");
+        });
+        document.getElementById('bach-one').addEventListener('click', function() {
+            linkToProfile('Bach', "../discover.html");
+        });
+        document.getElementById('bach-two').addEventListener('click', function() {
+            linkToProfile('Bach', "../discover.html");
+        });
+        document.getElementById('darchei-moshe').addEventListener('click', function() {
+            linkToProfile('Rema', "../discover.html");
+        });
+        document.getElementById('derisha').addEventListener('click', function() {
+            linkToProfile('Sma', "../discover.html");
+        });
+
+    </script>
+
+
+<script src="../global.js"></script>
+</body>
+</html>
