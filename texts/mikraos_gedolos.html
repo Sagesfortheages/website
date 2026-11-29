@@ -696,7 +696,15 @@
 
         import { trackPageView } from '../supabase/supabaseFunctions.js';
         import {loadTextImage} from './texts.js'
+        import { initStudyPage } from './study_page.js';
         trackPageView('Chumash');
+
+        // Hover card (this page already has its own key). Keys are the same profiles the click handlers below open.
+        initStudyPage({ legend: false, profiles: {
+            'Baal Haturim': 'Tur', 'Ramban': 'Ramban', 'Ibn Ezra': 'Ibn Ezra', 'Ohr Hachaim': 'Ohr Hachaim',
+            'Kli Yakar': 'Kli Yakar', 'Sforno': 'Sforno', 'Rashbam': 'Rashbam', 'Rashi': 'Rashi',
+            'Sifsei Chachamim': 'Sifsei Chachamim', 'Rabbeinu Bachya': 'R Bachya Ben Asher', 'Metzudos': 'Baal Metzudos',
+        } });
 
 
         loadTextImage("chumash.webp").then((data) => {
@@ -760,7 +768,6 @@
 
     </script>
 
-<script src="../markers.js"></script>
 <script src="../global.js"></script>
 </body>
 </html>
