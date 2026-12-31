@@ -182,11 +182,12 @@
    ========================= */
 .era-band { pointer-events: none; }
 /* Stronger than before so the bands still show on a washed-out projector */
-.era-band.era-0 { fill: rgba(140, 105, 55, 0.20); }
-.era-band.era-1 { fill: rgba(47, 79, 79, 0.15); }
-.era-band.era-2 { fill: rgba(140, 105, 55, 0.20); }
-.era-label.era-0 rect, .era-label.era-2 rect { fill: rgba(140, 105, 55, 0.30); }
-.era-label.era-1 rect { fill: rgba(47, 79, 79, 0.24); }
+.era-band.era-0 { fill: rgba(200, 130, 30, 0.26); }
+.era-band.era-1 { fill: rgba(20, 125, 125, 0.22); }
+.era-band.era-2 { fill: rgba(190, 85, 45, 0.20); }
+.era-label.era-0 rect { fill: rgba(200, 130, 30, 0.50); }
+.era-label.era-2 rect { fill: rgba(190, 85, 45, 0.40); }
+.era-label.era-1 rect { fill: rgba(20, 125, 125, 0.42); }
 .era-label rect { stroke: var(--rule-strong, rgba(110, 85, 55, 0.45)); stroke-width: 1; }
 .era-label text { font-family: var(--font-display); font-size: 13px; font-weight: 700; letter-spacing: 0.04em; fill: var(--ink); pointer-events: none; }
 .era-label { cursor: pointer; }
@@ -241,6 +242,9 @@
   #timeline-container { height: max(400px, calc(100vh - 360px)); }
   .era-tools { padding: 8px 16px; gap: 6px 18px; }
 }
+/* Empty space below the last sage, so the final rows can scroll up clear of the year axis */
+#chart { padding-bottom: 80px; }
+@media (min-width: 769px) { #chart { padding-bottom: max(200px, 28vh - 110px); } }
 #x-axis-container {
   position: sticky;
   bottom: 0;
